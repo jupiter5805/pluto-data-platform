@@ -55,7 +55,7 @@ Validation & Standardisation
          Power BI
 ```
 
-PostgreSQL and Power BI are the next major stages of development.
+The V2 pipeline now supports incremental PostgreSQL loading, dbt dimensional modelling and Power BI-ready analytical views.
 
 ---
 
@@ -220,17 +220,28 @@ An anonymised sample dataset can be added separately for demonstration and testi
 
 ---
 
-## Next Steps
+## Platform Architecture Overview
 
-The next development stages are:
+| Component | Technology |
+|---|---|
+| Data ingestion | Python, Pandas |
+| Data storage | PostgreSQL, Parquet |
+| Data transformation | dbt, SQL |
+| Orchestration | Apache Airflow |
+| API services | FastAPI |
+| Business intelligence | Power BI-ready views |
+| Infrastructure | Terraform, AWS |
+| Containerisation | Docker |
+| CI/CD | GitHub Actions |
 
-1. Load staging and curated datasets into PostgreSQL
-2. Build dimensional fact and dimension tables
-3. Ingest supplier and inventory data
-4. Model production and manufacturing activity
-5. Build Power BI dashboards
-6. Automate pipeline execution
-7. Add cloud infrastructure and monitoring
+## Documentation
+
+- [Warehouse Architecture](docs/v2_architecture.md)
+- [Business Intelligence Setup](bi/README.md)
+- [Terraform Infrastructure](infra/terraform/README.md)
+
+---
+
 ## Pluto Data Platform V1
 
 The V1 pipeline converts Pluto Packaging operational Excel workbooks into
